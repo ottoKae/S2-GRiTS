@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="165" height="165" alt="三层网格分别表示 10、20 和 60 米像元"></p>
+<p align="center"><img src="assets/logo.svg" width="165" height="165" alt="橙色卫星轨道环绕三层网格，分别表示 10、20 和 60 米像元"></p>
 <h1 align="center">S2-GRiTS</h1>
 <p align="center"><em>按 MGRS 瓦片建立和更新本地 Sentinel-2 Level-2A 档案，<br>
 在 10、20、60 m 原生网格上读取每一景影像。</em></p>

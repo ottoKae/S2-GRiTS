@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.svg" width="165" height="165" alt="Three stacked grids with 10, 20 and 60 m pixels"></p>
+<p align="center"><img src="assets/logo.svg" width="165" height="165" alt="An orange satellite orbit around three grids with 10, 20 and 60 m pixels"></p>
 <h1 align="center">S2-GRiTS</h1>
 <p align="center"><em>Build and update a local Sentinel-2 Level-2A archive by MGRS tile.<br>
 Read each scene on its native 10, 20 or 60 m grid.</em></p>

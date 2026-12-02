@@ -4,8 +4,8 @@
     <img src="assets/logo.svg" width="224" height="189" alt="S2-GRiTS — an orange orbit around three native-resolution grids">
   </picture>
 </p>
-<p align="center"><em>Build and update a local Sentinel-2 Level-2A archive by MGRS tile.<br>
-Read each scene on its native 10, 20 or 60 m grid.</em></p>
+<p align="center"><em>A Sentinel-2 spatiotemporal data cube ready for direct agentic access.</em><br>
+<em>MGRS-tiled Zarr arrays with separate native 10, 20 and 60 m grids.</em></p>
 <p align="center"><strong>English</strong> | <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center">
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12"></a>

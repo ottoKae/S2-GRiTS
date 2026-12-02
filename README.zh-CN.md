@@ -4,8 +4,8 @@
     <img src="assets/logo.svg" width="224" height="189" alt="S2-GRiTS，橙色轨道环绕三层原生分辨率网格">
   </picture>
 </p>
-<p align="center"><em>按 MGRS 瓦片建立和更新本地 Sentinel-2 Level-2A 档案，<br>
-在 10、20、60 m 原生网格上读取每一景影像。</em></p>
+<p align="center"><em>可供智能体直接访问的 Sentinel-2 时空数据立方体。</em><br>
+<em>按 MGRS 瓦片组织 Zarr 数组，分别保留 10、20 和 60 m 原生格网。</em></p>
 <p align="center"><a href="README.md">English</a> | <strong>简体中文</strong></p>
 <p align="center">
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12"></a>

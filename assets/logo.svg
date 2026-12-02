@@ -1,28 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"
      role="img" aria-labelledby="title desc">
   <title id="title">S2-GRiTS</title>
-  <desc id="desc">An orange orbit rises behind three grids to a satellite marker on the
-    upper-right rim. Each grid covers the same 60-metre square: six teal cells per side
-    at 10 m, three gold cells per side at 20 m, and one violet cell at 60 m.</desc>
-  <circle cx="100" cy="100" r="92.5" fill="none" stroke="#ff7900" stroke-width="6.5"/>
-  <circle cx="100" cy="100" r="86" fill="#102935"/>
-  <path d="M16 118Q92 49 178 50" fill="none" stroke="#ff7900" stroke-width="3.2"/>
-  <circle cx="178" cy="50" r="6" fill="#ff7900" stroke="#fff5e6" stroke-width="2.5"/>
-  <g transform="translate(100 29) scale(.9)" stroke-linejoin="round">
+  <desc id="desc">An open orange orbital arc encircles three native-resolution grids.
+    A foreground arc wraps around their lower and right edges to an upper-right satellite.
+    The grids cover the same 60-metre square, with six teal cells per side at 10 m,
+    three gold cells per side at 20 m, and one violet cell at 60 m.</desc>
+  <circle cx="120" cy="120" r="88" fill="#09275e"/>
+  <path d="M184 37a105 105 0 1 0 29 50" fill="none" stroke="#ff8300" stroke-width="8" stroke-linecap="round"/>
+  <g transform="translate(120 50) scale(.86)" stroke-linejoin="round">
     <path d="M-60 24 0 48 60 24v4L0 52-60 28Z" fill="#418e84"/>
     <path d="m0 0 60 24-60 24-60-24Z" fill="#9aebd5" stroke="#d2f8e9" stroke-width="1.5"/>
     <path transform="matrix(1 .4 -1 .4 0 0)" d="M10 0v60M20 0v60M30 0v60M40 0v60M50 0v60
           M0 10h60M0 20h60M0 30h60M0 40h60M0 50h60"
           fill="none" stroke="#236864" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
   </g>
-  <g transform="translate(100 79) scale(.9)" stroke-linejoin="round">
+  <g transform="translate(120 98) scale(.86)" stroke-linejoin="round">
     <path d="M-60 24 0 48 60 24v4L0 52-60 28Z" fill="#aa7746"/>
     <path d="m0 0 60 24-60 24-60-24Z" fill="#f0c386" stroke="#ffe4b4" stroke-width="1.5"/>
     <path transform="matrix(1 .4 -1 .4 0 0)" d="M20 0v60M40 0v60M0 20h60M0 40h60"
           fill="none" stroke="#84572d" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
   </g>
-  <g transform="translate(100 129) scale(.9)" stroke-linejoin="round">
+  <g transform="translate(120 146) scale(.86)" stroke-linejoin="round">
     <path d="M-60 24 0 48 60 24v4L0 52-60 28Z" fill="#716196"/>
     <path d="m0 0 60 24-60 24-60-24Z" fill="#bba8e6" stroke="#e2d6fc" stroke-width="1.5"/>
   </g>
+  <path d="M48 170C91 212 226 188 202 54" fill="none" stroke="#09275e" stroke-width="14"/>
+  <path d="M48 170C91 212 226 188 202 54" fill="none" stroke="#ff8300" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="202" cy="54" r="11" fill="#ff8300" stroke="#fff" stroke-width="4"/>
 </svg>

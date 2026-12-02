@@ -1,24 +1,41 @@
-# S2-GRiTS
+<p align="center"><img src="assets/logo.svg" width="165" height="165" alt="三层网格分别表示 10、20 和 60 米像元"></p>
+<h1 align="center">S2-GRiTS</h1>
+<p align="center"><em>按 MGRS 瓦片建立和更新本地 Sentinel-2 Level-2A 档案，<br>
+在 10、20、60 m 原生网格上读取每一景影像。</em></p>
+<p align="center"><a href="README.md">English</a> | <strong>简体中文</strong></p>
+<p align="center">
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/package-0.2.0-orange" alt="软件包版本 0.2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20NC-green" alt="PolyForm Noncommercial 1.0.0 非商业许可证"></a>
+</p>
+<p align="center"><a href="#原生网格图例">网格图例</a> · <a href="#用自然语言下载">用自然语言下载</a> · <a href="#配置与运行">配置与运行</a> · <a href="#读取-zarr">逐景读取</a></p>
 
-[English](README.md) | **简体中文**
+---
 
-S2-GRiTS 保留 Sentinel-2 的 10/20/60 m 原生存储作为事实数据层，在 canonical Parquet 中把每个分辨率组声明为独立网格；共同 resolver 在应用阶段惰性投影到 S1-GRiTS 的 30 m 网格，并显式执行时间连接。这样既不破坏 Sentinel-2 原始分辨率，也能让下游快速获得统一的虚拟多传感器数据立方体。
+## 原生网格图例
 
-本项目从 Element 84 Earth Search 检索 Sentinel-2 Collection 1 Level-2A 场景，按 MGRS 瓦片建立可增量写入的原生分辨率 Zarr，并生成兼容 S1-GRiTS canonical schema v7 的 Parquet 目录。
+标志的三层都表示同一块 60 × 60 m 的地面。自上而下，这块地分别由 6 × 6、3 × 3 和 1 个像元覆盖。归档时只写入用户从 [Element 84 Earth Search Collection 1 L2A](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a) 中选定的资产。
+
+| 标志图层 | 原生分辨率组 | Sentinel-2 波段或质量层 | Zarr 变量 |
+| --- | --- | --- | --- |
+| 上层 · 青绿 | `10m` | B02、B03、B04、B08 | `blue`、`green`、`red`、`nir_broad` |
+| 中层 · 金色 | `20m` | B05、B06、B07、B8A、B11、B12 | `red_edge_1`、`red_edge_2`、`red_edge_3`、`nir_narrow`、`swir_1`、`swir_2` |
+| 中层 · 金色 | `20m` | 可选的场景分类层（SCL）和云概率层 | `scl`、`cloud_probability` |
+| 下层 · 紫色 | `60m` | B01（海岸气溶胶）、B09（水汽吸收） | `coastal`、`water_vapor` |
+
+## 用自然语言下载
+
+安装 S2-GRiTS 后，用具备终端执行能力的助手打开本仓库，就可以通过[下载技能](.agents/skills/s2-grits-download/SKILL.md)提出请求。在 Codex 中也可以直接输入 `$s2-grits-download`。
+
+> 下载 17MPU 瓦片在 2024-07-22 当天整景云量不超过 20% 的影像，最多一景。把 10 m 红光、宽近红外和 20 m SCL 存到仓库旁的 `../s2-grits-data`，复用已归档的场景，最后报告写入和跳过的景数。
 
 ## 波段与变量命名
 
-配置文件仍使用 Earth Search 的资产键；Zarr 使用稳定、物理语义明确的变量名。每个变量同时保存 `source_band`（真实 Sentinel-2 波段号）和 `source_asset`（STAC 资产键）。
+配置文件使用 Earth Search 资产键。Zarr 保留源数据的存储值，并为每个变量记录 `source_band`（Sentinel-2 波段号）和 `source_asset`（STAC 资产键）。B08 和 B8A 分别对应宽近红外 `nir_broad` 和窄近红外 `nir_narrow`。
 
-| 原生组 | Sentinel-2 波段 | Zarr 变量 |
-| --- | --- | --- |
-| `10m` | B02, B03, B04, B08 | `blue`, `green`, `red`, `nir_broad` |
-| `20m` | B05, B06, B07, B8A, B11, B12, SCL, CLD | `red_edge_1`, `red_edge_2`, `red_edge_3`, `nir_narrow`, `swir_1`, `swir_2`, `scl`, `cloud_probability` |
-| `60m` | B01, B09 | `coastal`, `water_vapor` |
+Parquet 目录按分辨率登记独立网格，兼容 S1-GRiTS 的 canonical schema v7。需要与 S1 的 30 m 网格对齐时，可在读取阶段用 [GRiTS-Resolver](https://github.com/ottoKae/GRiTS-Resolver) 重投影并按时间连接。Resolver 的标准输出别名为 `blue`、`green`、`red`、`nir_narrow`、`swir_1`、`swir_2`。
 
-共同 resolver 的标准输出别名为 `blue`、`green`、`red`、`nir_narrow`、`swir_1`、`swir_2`。S2 的 B8A 对应 `nir_narrow`；B08 明确保留为 `nir_broad`，不会把 B05 红边误当成逻辑 NIR。
-
-SCL 是每景配套的像元质量分类，不是反射率或人工林标签。下载由 `assets.bands` 中的 `scl` 控制，与自动去云是两件事。新库可使用 [十光谱＋SCL 配置](config/tessera10_scl_native.example.yaml)同库保存；已有光谱库的历史补齐使用下面的独立质量库入口。
+按景下载分类层由 `assets.bands` 中的 `scl` 控制。新库可使用[十光谱＋SCL 配置](config/tessera10_scl_native.example.yaml)同库保存。已有光谱库的历史补齐使用下面的独立质量库。
 
 ## SCL 独立配套质量层
 

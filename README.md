@@ -1,18 +1,33 @@
-# S2-GRiTS
+<p align="center"><img src="assets/logo.svg" width="165" height="165" alt="Three stacked grids with 10, 20 and 60 m pixels"></p>
+<h1 align="center">S2-GRiTS</h1>
+<p align="center"><em>Build and update a local Sentinel-2 Level-2A archive by MGRS tile.<br>
+Read each scene on its native 10, 20 or 60 m grid.</em></p>
+<p align="center"><strong>English</strong> | <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center">
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/package-0.2.0-orange" alt="Package version 0.2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20NC-green" alt="PolyForm Noncommercial 1.0.0"></a>
+</p>
+<p align="center"><a href="#native-grid-legend">Grid legend</a> · <a href="#use-a-coding-agent">Use a coding agent</a> · <a href="#install-and-run">Install and run</a> · <a href="#read-one-scene">Read one scene</a></p>
 
-**English** | [简体中文](README.zh-CN.md)
+---
 
-Download Sentinel-2 Level-2A scenes from Element 84 Earth Search and build
-incremental, native-resolution Zarr archives indexed by MGRS tile. Each resolution
-group has its own grid and a canonical Parquet catalog compatible with S1-GRiTS
-schema v7. [GRiTS-Resolver](https://github.com/ottoKae/GRiTS-Resolver) provides
-downstream reading, explicit temporal joins and reprojection when needed.
+## Native grid legend
 
-The default collection is `sentinel-2-c1-l2a`. The native ingestion path copies
-source stored values without applying reflectance scale/offset, harmonization or
-resampling. Recording source scale/offset metadata does **not** mean applying it.
-Upstream processing and historical production must be established from their own
-evidence, not inferred from the current source code.
+Each layer of the logo covers the same 60 × 60 m patch. From top to bottom it contains 6 × 6 pixels, 3 × 3 pixels or a single pixel. S2-GRiTS writes only the requested assets from [Element 84 Earth Search Collection 1 L2A](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a).
+
+| Logo layer | Native group | Sentinel-2 bands or quality layers | Zarr variables |
+| --- | --- | --- | --- |
+| Top · teal | `10m` | B02, B03, B04, B08 | `blue`, `green`, `red`, `nir_broad` |
+| Middle · gold | `20m` | B05, B06, B07, B8A, B11, B12 | `red_edge_1`, `red_edge_2`, `red_edge_3`, `nir_narrow`, `swir_1`, `swir_2` |
+| Middle · gold | `20m` | Optional scene classification (SCL) and cloud probability | `scl`, `cloud_probability` |
+| Bottom · violet | `60m` | B01 (coastal aerosol), B09 (water-vapour absorption) | `coastal`, `water_vapor` |
+
+## Use a coding agent
+
+After installing S2-GRiTS, open this checkout in a terminal-capable agent such as Codex. The [download skill](.agents/skills/s2-grits-download/SKILL.md) accepts requests like this one. In Codex you can also invoke `$s2-grits-download` directly.
+
+> For tile 17MPU on 2024-07-22, download up to one scene with at most 20% scene cloud cover. Save the red and broad NIR bands at 10 m and SCL at 20 m in `../s2-grits-data`. Reuse previously archived scenes and report how many were written or skipped.
 
 ## Install and run
 
@@ -42,19 +57,16 @@ output root for a trial, and inspect the command's exit status and catalog.
 
 ## Native bands and storage
 
-Configuration uses Earth Search asset keys. Zarr uses the following variable
-names, with `source_band` and `source_asset` attributes preserving their identity:
+Configuration uses Earth Search asset keys. Each Zarr variable retains its
+`source_band` and `source_asset`. Arrays use `(time, y, x)` on each group's
+native grid. Ingestion copies stored source values directly and records
+reflectance scale and offset as metadata. Resampling, harmonization and
+applying scale and offset are left to downstream processing. Consult each
+archive's processing records to establish which upstream transformations it received.
 
-| Group | Sentinel-2 bands / quality layers | Zarr variables |
-| --- | --- | --- |
-| `10m` | B02, B03, B04, B08 | `blue`, `green`, `red`, `nir_broad` |
-| `20m` | B05, B06, B07, B8A, B11, B12 | `red_edge_1`, `red_edge_2`, `red_edge_3`, `nir_narrow`, `swir_1`, `swir_2` |
-| `20m` | SCL, cloud probability | `scl`, `cloud_probability` |
-| `60m` | B01, B09 | `coastal`, `water_vapor` |
-
-Only requested assets are written. B08 and B8A remain distinct. Arrays have
-dimensions `(time, y, x)` on their native grids; do not directly merge the groups
-as if their pixel coordinates were identical.
+The canonical Parquet catalog identifies each grid and follows S1-GRiTS
+schema v7. For reprojection and explicit temporal joins across sensors, use
+[GRiTS-Resolver](https://github.com/ottoKae/GRiTS-Resolver).
 
 ```text
 dataset/

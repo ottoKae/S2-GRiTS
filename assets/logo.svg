@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"
+     role="img" aria-labelledby="title desc">
+  <title id="title">S2-GRiTS</title>
+  <desc id="desc">Three grids cover the same 60-metre square. The top teal grid has six
+    cells per side at 10 m, the middle gold grid has three at 20 m, and the bottom
+    violet tile is one 60 m cell.</desc>
+  <circle cx="100" cy="100" r="96" fill="#102935" stroke="#73919d" stroke-width="2"/>
+  <g transform="translate(100 22)" stroke-linejoin="round">
+    <path d="M-60 24 0 48 60 24v4L0 52-60 28Z" fill="#418e84"/>
+    <path d="m0 0 60 24-60 24-60-24Z" fill="#9aebd5" stroke="#d2f8e9" stroke-width="1.5"/>
+    <path transform="matrix(1 .4 -1 .4 0 0)" d="M10 0v60M20 0v60M30 0v60M40 0v60M50 0v60
+          M0 10h60M0 20h60M0 30h60M0 40h60M0 50h60"
+          fill="none" stroke="#236864" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g transform="translate(100 77)" stroke-linejoin="round">
+    <path d="M-60 24 0 48 60 24v4L0 52-60 28Z" fill="#aa7746"/>
+    <path d="m0 0 60 24-60 24-60-24Z" fill="#f0c386" stroke="#ffe4b4" stroke-width="1.5"/>
+    <path transform="matrix(1 .4 -1 .4 0 0)" d="M20 0v60M40 0v60M0 20h60M0 40h60"
+          fill="none" stroke="#84572d" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  </g>
+  <g transform="translate(100 132)" stroke-linejoin="round">
+    <path d="M-60 24 0 48 60 24v4L0 52-60 28Z" fill="#716196"/>
+    <path d="m0 0 60 24-60 24-60-24Z" fill="#bba8e6" stroke="#e2d6fc" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,4 +1,5 @@
 include README.md README.zh-CN.md environment.yml
+include assets/logo.svg .agents/skills/s2-grits-download/SKILL.md
 include LICENSE LICENSE-COMMERCIAL.md
 include docs/*.md
 include config/ecuador_17mpu_native_2024.yaml config/ecuador_17mpu_native_test.yaml

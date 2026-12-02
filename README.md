@@ -1,5 +1,9 @@
-<p align="center"><img src="assets/logo.svg" width="165" height="165" alt="An orange satellite orbit around three grids with 10, 20 and 60 m pixels"></p>
-<h1 align="center">S2-GRiTS</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" width="224" height="189" alt="S2-GRiTS — an orange orbit around three native-resolution grids">
+  </picture>
+</p>
 <p align="center"><em>Build and update a local Sentinel-2 Level-2A archive by MGRS tile.<br>
 Read each scene on its native 10, 20 or 60 m grid.</em></p>
 <p align="center"><strong>English</strong> | <a href="README.zh-CN.md">简体中文</a></p>
@@ -18,10 +22,10 @@ Each layer of the logo covers the same 60 × 60 m patch. From top to bottom it c
 
 | Logo layer | Native group | Sentinel-2 bands or quality layers | Zarr variables |
 | --- | --- | --- | --- |
-| Top · teal | `10m` | B02, B03, B04, B08 | `blue`, `green`, `red`, `nir_broad` |
-| Middle · gold | `20m` | B05, B06, B07, B8A, B11, B12 | `red_edge_1`, `red_edge_2`, `red_edge_3`, `nir_narrow`, `swir_1`, `swir_2` |
-| Middle · gold | `20m` | Optional scene classification (SCL) and cloud probability | `scl`, `cloud_probability` |
-| Bottom · violet | `60m` | B01 (coastal aerosol), B09 (water-vapour absorption) | `coastal`, `water_vapor` |
+| Top · light blue | `10m` | B02, B03, B04, B08 | `blue`, `green`, `red`, `nir_broad` |
+| Middle · medium blue | `20m` | B05, B06, B07, B8A, B11, B12 | `red_edge_1`, `red_edge_2`, `red_edge_3`, `nir_narrow`, `swir_1`, `swir_2` |
+| Middle · medium blue | `20m` | Optional scene classification (SCL) and cloud probability | `scl`, `cloud_probability` |
+| Bottom · deep blue | `60m` | B01 (coastal aerosol), B09 (water-vapour absorption) | `coastal`, `water_vapor` |
 
 ## Use a coding agent
 

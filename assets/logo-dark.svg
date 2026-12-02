@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="189" viewBox="0 0 224 189"
+     role="img" aria-labelledby="title desc">
+  <title id="title">S2-GRiTS</title>
+  <desc id="desc">An open orange orbit encircles three blue grids on a navy disc.
+    A thin orange arc wraps around the grids toward a satellite in the upper-right opening.
+    The grids cover the same 60-metre square at 10, 20 and 60 m resolution.
+    The wordmark below reads S2-GRiTS, with the final TS in orange.</desc>
+  <circle cx="112" cy="78" r="62" fill="#002162"/>
+  <path d="M155.096 22.839A70 70 0 1 0 178.574 56.369"
+        fill="none" stroke="#FE7402" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(112 32) scale(.6)" stroke-linejoin="round">
+    <path d="M-60 24 0 48 60 24v4L0 52-60 28Z" fill="#3676B8"/>
+    <path d="m0 0 60 24-60 24-60-24Z" fill="#9ACBFA" stroke="#D5EAFF" stroke-width="1.5"/>
+    <path transform="matrix(1 .4 -1 .4 0 0)" d="M10 0v60M20 0v60M30 0v60M40 0v60M50 0v60
+          M0 10h60M0 20h60M0 30h60M0 40h60M0 50h60"
+          fill="none" stroke="#326DA8" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(112 65) scale(.6)" stroke-linejoin="round">
+    <path d="M-60 24 0 48 60 24v4L0 52-60 28Z" fill="#24518D"/>
+    <path d="m0 0 60 24-60 24-60-24Z" fill="#5C9EE3" stroke="#9ACBFA" stroke-width="1.5"/>
+    <path transform="matrix(1 .4 -1 .4 0 0)" d="M20 0v60M40 0v60M0 20h60M0 40h60"
+          fill="none" stroke="#1C4D83" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(112 98) scale(.6)" stroke-linejoin="round">
+    <path d="M-60 24 0 48 60 24v4L0 52-60 28Z" fill="#183F78"/>
+    <path d="m0 0 60 24-60 24-60-24Z" fill="#316EB4" stroke="#82B9EC" stroke-width="1.5"/>
+  </g>
+  <path d="M59 110C94 147 177 130 169.341 37.849"
+        fill="none" stroke="#FE7402" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="169.341" cy="37.849" r="6.3" fill="#FE7402"/>
+  <text x="112" y="186" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="38" font-weight="700" fill="#FEFEFE">S2-GRi<tspan fill="#FE7402">TS</tspan></text>
+</svg>

@@ -1,5 +1,9 @@
-<p align="center"><img src="assets/logo.svg" width="165" height="165" alt="橙色卫星轨道环绕三层网格，分别表示 10、20 和 60 米像元"></p>
-<h1 align="center">S2-GRiTS</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" width="224" height="189" alt="S2-GRiTS，橙色轨道环绕三层原生分辨率网格">
+  </picture>
+</p>
 <p align="center"><em>按 MGRS 瓦片建立和更新本地 Sentinel-2 Level-2A 档案，<br>
 在 10、20、60 m 原生网格上读取每一景影像。</em></p>
 <p align="center"><a href="README.md">English</a> | <strong>简体中文</strong></p>
@@ -18,10 +22,10 @@
 
 | 标志图层 | 原生分辨率组 | Sentinel-2 波段或质量层 | Zarr 变量 |
 | --- | --- | --- | --- |
-| 上层 · 青绿 | `10m` | B02、B03、B04、B08 | `blue`、`green`、`red`、`nir_broad` |
-| 中层 · 金色 | `20m` | B05、B06、B07、B8A、B11、B12 | `red_edge_1`、`red_edge_2`、`red_edge_3`、`nir_narrow`、`swir_1`、`swir_2` |
-| 中层 · 金色 | `20m` | 可选的场景分类层（SCL）和云概率层 | `scl`、`cloud_probability` |
-| 下层 · 紫色 | `60m` | B01（海岸气溶胶）、B09（水汽吸收） | `coastal`、`water_vapor` |
+| 上层 · 浅蓝 | `10m` | B02、B03、B04、B08 | `blue`、`green`、`red`、`nir_broad` |
+| 中层 · 中蓝 | `20m` | B05、B06、B07、B8A、B11、B12 | `red_edge_1`、`red_edge_2`、`red_edge_3`、`nir_narrow`、`swir_1`、`swir_2` |
+| 中层 · 中蓝 | `20m` | 可选的场景分类层（SCL）和云概率层 | `scl`、`cloud_probability` |
+| 下层 · 深蓝 | `60m` | B01（海岸气溶胶）、B09（水汽吸收） | `coastal`、`water_vapor` |
 
 ## 用自然语言下载
 

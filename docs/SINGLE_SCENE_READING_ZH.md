@@ -62,11 +62,13 @@ for scene in list_scenes(store, relative_orbit=132):
 整格覆盖更高的 R132 在校区没有数据，R032 则有完整窗口。这说明选景应检查目标区域的有效覆盖，不能只按整格覆盖排名；R132 的校区窗口仍保持缺测。
 
 验收额外检查两幅云概率的全部 **60,280,200 个掩膜像元**。使用同景 SCL 后，R132 云概率有效像元为 24,721,236，R032 为 16,593,372；R032 校区的 0% 云概率也正确保留，窗口有效数为 1024。最初按 COG `nodata=0` 得到的保守统计保存在 `acceptance-summary-initial-source-nodata.json`；最终 `acceptance-summary.json` 同时列出原始 nodata 掩膜计数、修正的读取掩膜计数及来源，不改写像元。
-## 同瓦片日合成
+## 与 S1 对齐及合成边界
 
-在原始单景读取之外，GRiTS-Resolver 0.3 的 `OpticalDailyResolver` 支持同一 MGRS
-瓦片内按 UTC 日合成。它调用本仓库 `read_scene`，逐像元选择质量合格来源，
-全部请求波段及 QA 来自同一景，并保留来源索引、轨道和精确时间。原始归档不变。
-10/20/60 m 分组分别读取；质量筛选使用同景 SCL，云概率有效零值保留。
-用法见 [Resolver README](https://github.com/ottoKae/GRiTS-Resolver)。
+公开 GRiTS-Resolver 0.4.0rc1 可按同一 item_id/collection 分别定位 10/20/60 m
+组的场景索引，再读取到明确选定的 S1 窗口。时间匹配支持指定轨道和场景，
+返回原始组索引、来源记录及时间差；`same_month` 仅将 S2 单景关联到同月 S1
+月产品，不生成新的合成影像。详见[对齐指南](https://github.com/ottoKae/GRiTS-Resolver/blob/main/docs/S1_S2_ALIGNMENT_ZH.md)。
+
+`OpticalDailyResolver` 尚未公开发布。日合成需要另行明确质量筛选、同日跨轨
+来源选择和输出溯源，不能把时间匹配结果当作已经合成的数据。
 

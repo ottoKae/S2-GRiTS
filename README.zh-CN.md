@@ -37,7 +37,7 @@
 
 配置文件使用 Earth Search 资产键。Zarr 保留源数据的存储值，并为每个变量记录 `source_band`（Sentinel-2 波段号）和 `source_asset`（STAC 资产键）。B08 和 B8A 分别对应宽近红外 `nir_broad` 和窄近红外 `nir_narrow`。
 
-Parquet 目录按分辨率登记独立网格，兼容 S1-GRiTS 的 canonical schema v7。需要与 S1 的 30 m 网格对齐时，可在读取阶段用 [GRiTS-Resolver](https://github.com/ottoKae/GRiTS-Resolver) 重投影并按时间连接。Resolver 的标准输出别名为 `blue`、`green`、`red`、`nir_narrow`、`swir_1`、`swir_2`。
+Parquet 目录使用 schema v7，按分辨率登记独立网格。[GRiTS-Resolver 0.4.0rc1](https://github.com/ottoKae/GRiTS-Resolver) 可同时读取这些原生组及 S1-GRiTS 4.0.0 的目录，在读取阶段映射到明确选定的 S1 10/30 m 格网，并按 UTC 或同月匹配；源格网保持不变。标准波段别名为 `blue`、`green`、`red`、`nir_narrow`、`swir_1`、`swir_2`，详见[对齐指南](https://github.com/ottoKae/GRiTS-Resolver/blob/main/docs/S1_S2_ALIGNMENT_ZH.md)。
 
 按景下载分类层由 `assets.bands` 中的 `scl` 控制。新库可使用[十光谱＋SCL 配置](config/tessera10_scl_native.example.yaml)同库保存。已有光谱库的历史补齐使用下面的独立质量库。
 
@@ -194,7 +194,7 @@ red, valid = patch["data"]["red"], patch["valid"]["red"]  # 原生 DN 与源 nod
 `window` 是该分辨率组的 `(行, 列, 高, 宽)`，返回数组为 `(y,x)`。未指定窗口时读完整单景；多个候选场景时必须提供 `item_id`，不会自动选第一景、取均值或拼接。`valid` 表示数据有效性，不表示无云。云概率 `0%` 是有效值：`cloud_probability` 按同景 SCL 确定覆盖，并保留 `0–100`；缺少同景 SCL 且源声明 `nodata=0` 时保守排除零值，并在 `band_metadata` 中明确报告歧义。新归档把相对轨道、平台和 datatake 身份写入逐景提交记录；旧归档缺少轨道信息时标为未知，仍可按明确的 `item_id` 读取。
 
 完整规则与深圳大学粤海校区 `49QHE` 双轨道测试见 [单轨道单景读取](docs/SINGLE_SCENE_READING_ZH.md)。
-需要同一瓦片每天一幅时，可使用 [GRiTS-Resolver 日合成](https://github.com/ottoKae/GRiTS-Resolver)：同日跨轨按质量逐像元选景，保留来源索引和实际时间，原始归档不变。
+当前公开 GRiTS-Resolver 提供明确选景、空间映射和时间匹配；`same_month` 只关联同月观测，不生成日/月合成。`OpticalDailyResolver` 尚未公开发布，不作为本仓库的安装依赖。
 三个原生组空间网格不同，直接使用 xarray 时也应分别打开并明确选景：
 
 ```python
@@ -243,12 +243,13 @@ python tools/check_public.py
 
 并发写入使用共享 `logs/locks/` 中的跨进程锁：缓存按 `STAC item/asset` 加锁，Zarr 按瓦片加锁，tile/global catalog 分别加锁。catalog 通过临时文件加原子替换提交。锁文件是可复用的协调点，不是运行状态或下载清单。
 
-以下固定提交仅对应早期 SCL 接口，不包含后续生产记录与新配对功能。旧 `v0.1.0` 连独立 SCL 接口也不包含。使用新配对时应安装支持该接口的 Resolver；可按其仓库说明安装，或使用本地联调入口：
+契约测试使用 Resolver 0.4.0rc1，支持原生组读取、同月匹配、生产记录和独立质量配对。固定提交安装与本地联调入口如下：
 
 ```powershell
-python -m pip install "grits-resolver @ git+https://github.com/ottoKae/GRiTS-Resolver.git@1506519ab1364280c8e74298692f4961d6dd473e"
+python -m pip install "grits-resolver @ git+https://github.com/ottoKae/GRiTS-Resolver.git@32a8d51e66dc1ce896fe27681ef498e5cdffb1d7"
+python tools/verify_grits_resolver.py --expected-version 0.4.0rc1
 # 本地联调：
-python -m pip install -e ../GRiTS-Resolver
+python -m pip install -e ./path/to/GRiTS-Resolver
 python tools/verify_grits_resolver.py
 python -B tests/run.py --integration
 ```

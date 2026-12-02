@@ -1,0 +1,29 @@
+name: Resolver contract
+on:
+  push:
+    branches: [main, docs/resolver-alignment]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  contract:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install producer and pinned reader
+        run: |
+          python -m pip install --only-binary=:all: -e ".[dev]"
+          python -m pip install "grits-resolver @ git+https://github.com/ottoKae/GRiTS-Resolver.git@32a8d51e66dc1ce896fe27681ef498e5cdffb1d7"
+          python tools/verify_grits_resolver.py --expected-version 0.4.0rc1
+      - name: Native writer and reader contracts
+        run: |
+          python -m pytest tests/test_compression_resolver.py tests/test_catalog_contract.py tests/test_band_contract.py tests/test_scene_reader.py tests/test_quality_backfill.py tests/test_quality_provenance.py tests/test_provenance_production_contract.py -q -p no:cacheprovider --basetemp "${{ runner.temp }}/s2-resolver-contract"

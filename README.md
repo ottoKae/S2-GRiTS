@@ -68,9 +68,11 @@ reflectance scale and offset as metadata. Resampling, harmonization and
 applying scale and offset are left to downstream processing. Consult each
 archive's processing records to establish which upstream transformations it received.
 
-The canonical Parquet catalog identifies each grid and follows S1-GRiTS
-schema v7. For reprojection and explicit temporal joins across sensors, use
-[GRiTS-Resolver](https://github.com/ottoKae/GRiTS-Resolver).
+The canonical Parquet catalog identifies each native grid using schema v7.
+[GRiTS-Resolver 0.4.0rc1](https://github.com/ottoKae/GRiTS-Resolver) reads these
+groups alongside S1-GRiTS 4.0.0 catalogs. It maps selected scenes to an explicit
+S1 10/30 m target and supports UTC or same-month matching; source grids stay native.
+[Alignment guide](https://github.com/ottoKae/GRiTS-Resolver/blob/main/docs/S1_S2_ALIGNMENT_ZH.md).
 
 ```text
 dataset/
@@ -239,9 +241,16 @@ aid, not a guarantee that all sensitive content or Git history is clean.
 
 The test runner isolates scratch data in `.test-tmp/` and saves reports under
 `tests/reports/`. Optional integration tests require a compatible
-[GRiTS-Resolver checkout](https://github.com/ottoKae/GRiTS-Resolver). For a local
-sibling checkout, use `python -m pip install -e ../GRiTS-Resolver` and
-`python tools/verify_grits_resolver.py`. Install it with the same interpreter used
+[GRiTS-Resolver checkout](https://github.com/ottoKae/GRiTS-Resolver).
+The tested candidate is 0.4.0rc1, pinned for the contract-test workflow:
+
+```sh
+python -m pip install "grits-resolver @ git+https://github.com/ottoKae/GRiTS-Resolver.git@32a8d51e66dc1ce896fe27681ef498e5cdffb1d7"
+python tools/verify_grits_resolver.py --expected-version 0.4.0rc1
+```
+
+For local development, install the intended checkout with `python -m pip install -e ./path/to/GRiTS-Resolver`.
+Install it with the same interpreter used
 for testing, then run `python -B tests/run.py --integration` for required reader
 integration acceptance. This mode fails if dependencies are missing; a skip in
 the default standalone run does not establish integration compatibility.

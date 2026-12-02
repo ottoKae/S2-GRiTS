@@ -18,14 +18,14 @@ Read each scene on its native 10, 20 or 60 m grid.</em></p>
 
 ## Native grid legend
 
-Each layer of the logo covers the same 60 × 60 m patch. From top to bottom it contains 6 × 6 pixels, 3 × 3 pixels or a single pixel. S2-GRiTS writes only the requested assets from [Element 84 Earth Search Collection 1 L2A](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a).
+Each layer of the logo covers the same 60 × 60 m patch. From top to bottom it contains a single pixel, 3 × 3 pixels or 6 × 6 pixels. S2-GRiTS writes only the requested assets from [Element 84 Earth Search Collection 1 L2A](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a).
 
 | Logo layer | Native group | Sentinel-2 bands or quality layers | Zarr variables |
 | --- | --- | --- | --- |
-| Top · light blue | `10m` | B02, B03, B04, B08 | `blue`, `green`, `red`, `nir_broad` |
+| Top · light blue | `60m` | B01 (coastal aerosol), B09 (water-vapour absorption) | `coastal`, `water_vapor` |
 | Middle · medium blue | `20m` | B05, B06, B07, B8A, B11, B12 | `red_edge_1`, `red_edge_2`, `red_edge_3`, `nir_narrow`, `swir_1`, `swir_2` |
 | Middle · medium blue | `20m` | Optional scene classification (SCL) and cloud probability | `scl`, `cloud_probability` |
-| Bottom · deep blue | `60m` | B01 (coastal aerosol), B09 (water-vapour absorption) | `coastal`, `water_vapor` |
+| Bottom · deep blue | `10m` | B02, B03, B04, B08 | `blue`, `green`, `red`, `nir_broad` |
 
 ## Use a coding agent
 

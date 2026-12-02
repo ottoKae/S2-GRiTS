@@ -18,14 +18,14 @@
 
 ## 原生网格图例
 
-标志的三层都表示同一块 60 × 60 m 的地面。自上而下，这块地分别由 6 × 6、3 × 3 和 1 个像元覆盖。归档时只写入用户从 [Element 84 Earth Search Collection 1 L2A](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a) 中选定的资产。
+标志的三层都表示同一块 60 × 60 m 的地面。自上而下，这块地分别由 1 个、3 × 3 和 6 × 6 个像元覆盖。归档时只写入用户从 [Element 84 Earth Search Collection 1 L2A](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a) 中选定的资产。
 
 | 标志图层 | 原生分辨率组 | Sentinel-2 波段或质量层 | Zarr 变量 |
 | --- | --- | --- | --- |
-| 上层 · 浅蓝 | `10m` | B02、B03、B04、B08 | `blue`、`green`、`red`、`nir_broad` |
+| 上层 · 浅蓝 | `60m` | B01（海岸气溶胶）、B09（水汽吸收） | `coastal`、`water_vapor` |
 | 中层 · 中蓝 | `20m` | B05、B06、B07、B8A、B11、B12 | `red_edge_1`、`red_edge_2`、`red_edge_3`、`nir_narrow`、`swir_1`、`swir_2` |
 | 中层 · 中蓝 | `20m` | 可选的场景分类层（SCL）和云概率层 | `scl`、`cloud_probability` |
-| 下层 · 深蓝 | `60m` | B01（海岸气溶胶）、B09（水汽吸收） | `coastal`、`water_vapor` |
+| 下层 · 深蓝 | `10m` | B02、B03、B04、B08 | `blue`、`green`、`red`、`nir_broad` |
 
 ## 用自然语言下载
 

@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import argparse
-import os
 from importlib.metadata import version
 from pathlib import Path
+from rasterio.env import GDALDataFinder
 
 from grits_resolver import COMMON_OPTICAL_ALIASES, resolve_alias
 from grits_resolver.runtime import configure_gdal_data
@@ -18,13 +18,13 @@ def main() -> None:
         raise SystemExit(
             f"grits-resolver version mismatch: expected={args.expected_version}, installed={installed}"
         )
-    gdal_data = configure_gdal_data()
+    gdal_data = configure_gdal_data() or GDALDataFinder().search()
     if gdal_data is None or not (Path(gdal_data) / "gdalvrt.xsd").exists():
         raise SystemExit("GDAL_DATA is not configured or gdalvrt.xsd is missing")
     if resolve_alias("sentinel-2", "nir_narrow") != "nir_narrow":
         raise SystemExit("Resolver alias contract check failed")
     print(f"grits-resolver={installed}")
-    print(f"GDAL_DATA={os.environ['GDAL_DATA']}")
+    print(f"GDAL_DATA={gdal_data}")
     print(f"aliases={','.join(COMMON_OPTICAL_ALIASES)}")
 
 

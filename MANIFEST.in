@@ -1,4 +1,4 @@
-include README.md README.zh-CN.md environment.yml
+include README.md README.zh-CN.md CONTRIBUTING.md environment.yml
 include assets/logo.svg assets/logo-dark.svg .agents/skills/s2-grits-download/SKILL.md
 include assets/hong-kong-s2.png assets/hong-kong-s2.zh-CN.png
 include assets/hong-kong-s2-mobile.png assets/hong-kong-s2-mobile.zh-CN.png

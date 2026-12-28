@@ -21,6 +21,8 @@ MGRS 瓦片是空间容器，不是轨道或采集身份。同一瓦片中的不
 
 ## 读取
 
+以下示例沿用[深圳大学测试](#深圳大学测试)的本机归档。请换成自己的 Zarr 路径和相对轨道。首次建库可直接运行[README 的厄瓜多尔示例](../README.zh-CN.md#快速开始)。
+
 ```python
 from s2grits.reader import list_tracks, list_scenes, read_scene
 
@@ -43,6 +45,35 @@ for scene in list_scenes(store, relative_orbit=132):
 - 每次读取返回所选场景、变量元数据、CRS、窗口 transform 和像元中心坐标。不同波段均来自同一场景。
 - 提交记录和所有组的时间轴、数组长度必须一致。发现未提交尾部或读取期间提交记录改变时拒绝，等待写入完成后重试。建议在写入完成后读取；侧车前后检查不等同跨进程写锁。
 - 不自动执行跨轨道合成、跨日期合成、最优景选择或跨分辨率重采样。需要合成时应在下游明确指定来源优先级，并保存所选来源索引。
+
+## 用 xarray 读取原生组
+
+先运行[单景读取示例](../README.zh-CN.md#读取-zarr)，在同一环境另行安装支持 Zarr v3 的 xarray。下面沿用厄瓜多尔配置的 `store`、`scenes` 和 `window`。同一景的光谱与 SCL 在同一库，网格原点相同，10 m 窗口的起始行列和宽高均为偶数。
+
+```python
+import xarray as xr
+
+options = dict(consolidated=False, mask_and_scale=False,
+               use_zarr_fill_value_as_mask=False)
+index = scenes[0]["time_index"]
+row, col, height, width = window
+with xr.open_zarr(store, group="10m", **options) as ds:
+    rgb = ds[["red", "green", "blue"]].isel(
+        time=index, y=slice(row, row + height), x=slice(col, col + width)
+    ).load()
+with xr.open_zarr(store, group="20m", **options) as ds:
+    classes = ds["scl"].isel(
+        time=index, y=slice(row // 2, (row + height) // 2),
+        x=slice(col // 2, (col + width) // 2)
+    ).load()
+print(rgb["red"].shape, classes.shape)
+```
+
+红光和 SCL 的形状应分别为 `(64, 64)` 和 `(32, 32)`。这里显式保留原始数值。计算反射率时，先排除源无数据值，再查瓦片目录中对应场景、分辨率组及资产的 `raster:bands[0]`，使用该景的比例因子和偏移量。负反射率也参与统计，显示拉伸只用于制图。
+
+在[逐景反射率时序](../README.zh-CN.md#从一景到时间序列)中，质量筛选和定标均在读取后执行。对于[独立 SCL 库](SCL_USAGE_ZH.md)，应另行按场景配对，不能复用此处的光谱时间索引。
+
+部分 Zarr 客户端在遍历库时会提示无法识别 `s2grits_resume_state.json`。该文件记录场景提交状态，请保留它。若读取器报告提交记录缺失或与数组不一致，按[恢复指南](PROVENANCE_PRODUCTION_ZH.md#下载缓存与中断恢复)处理。
 
 ## 深圳大学测试
 

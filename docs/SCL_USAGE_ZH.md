@@ -21,7 +21,7 @@
 ```yaml
 workflow: pipeline
 spectral:
-  root: D:/data/S2-native
+  root: ./S2-native
   job_config: null
 companions:
   scl:
@@ -33,9 +33,16 @@ companions:
 
 `spectral.job_config: null`表示复用已有光谱库；设置为场景YAML时，开关必须关闭，运行原`process_scenes`工作流并检查其audit结果。新光谱库完成后，由原选景结果准备冻结质量合同，再清空`spectral.job_config`并启用SCL。当前禁止同一次调用既重新搜索光谱景又启用冻结SCL任务；不会自动更新摘要或生成另一套入选清单。
 
+先检查配置和场景身份。预检不测试在线 HTTPS 传输。
+
 ```powershell
 s2grits process_pipeline --config config/local/pipeline_scl.yaml --dry-run
-s2grits process_pipeline --config config/local/pipeline_scl.yaml --max-new-scenes 64
+```
+
+确认配置后再运行下一条命令。**这一步会联网下载，每批最多新增 8 景。**
+
+```powershell
+s2grits process_pipeline --config config/local/pipeline_scl.yaml --max-new-scenes 8
 ```
 
 父配置中的`root`和两个`job_config`按父YAML目录解析；质量子配置按自己的目录解析。场景子配置保留原`output.base_dir`的工作目录相对规则，建议使用绝对路径，且其输出根必须与父配置一致。旧`process_scenes`拒绝含`companions`的配置，避免把新开关默默忽略；显式`backfill_quality`仍可单独使用。
@@ -101,7 +108,7 @@ s2grits backfill_quality --config config/local/scl_companion.yaml --dry-run
 
 P2 已选择 4 个瓦片、各写最早 2 景。初次运行可用 `--max-new-scenes 8 --max-new-scenes-per-tile 2`；试点恢复必须按接受收据计算剩余配额，不能重复初次新增限额而扩大试点。运行环境必须符合 [版本锁](../config/quality_environment.lock.json)，不能将专用配置传给普通 `process_scenes`。
 
-新机器使用 Python **3.12.13**，在仓库根执行 `python -m pip install -r config/requirements-quality.txt -e ".[dev]"`，即可安装与锁文件一致的质量层依赖。按 [README](../README.md) 将兼容的 Resolver 安装到同一环境，再执行 `python -B tests/run.py --integration`；不能用旧 `v0.1.0` 替代。2026-10-14 已验证公开文件构建的 wheel、全新环境测试和默认 HTTPS 下载；本地研究脚本不是安装依赖。冻结清单仍需按下表准备，不会由安装步骤自动生成。
+新机器使用 Python **3.12.13**，在仓库根执行 `python -m pip install -r config/requirements-quality.txt -e ".[dev]"`，即可安装与锁文件一致的质量层依赖。按[贡献指南](../CONTRIBUTING.md#grits-resolver)将兼容的 Resolver 安装到同一环境，再执行 `python -B tests/run.py --integration`；不能用旧 `v0.1.0` 替代。2026-10-14 已验证公开文件构建的 wheel、全新环境测试和默认 HTTPS 下载；本地研究脚本不是安装依赖。冻结清单仍需按下表准备，不会由安装步骤自动生成。
 
 ### 配置准备、分批运行与恢复
 
@@ -168,7 +175,7 @@ Ecuador 案例采用独立配套 Zarr。光谱库与质量库放在同一父目�
 
 ## 只读配对及读取示例
 
-使用包含 `s2_quality_root`、`s2_scene_quality` 接口的 GRiTS-Resolver；本地联调可按 README 用 `tools/install_grits_resolver.ps1 -LocalPath ../GRiTS-Resolver` 安装。下面的函数由调用者提供实际根、场景身份和**原生 SCL 20 m 网格内的行列范围**：
+使用包含 `s2_quality_root`、`s2_scene_quality` 接口的 GRiTS-Resolver；本地联调见[兼容版本和安装步骤](../CONTRIBUTING.md#grits-resolver)。下面的函数由调用者提供实际根、场景身份和**原生 SCL 20 m 网格内的行列范围**：
 
 ```python
 import numpy as np

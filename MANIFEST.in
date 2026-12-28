@@ -1,5 +1,9 @@
 include README.md README.zh-CN.md environment.yml
 include assets/logo.svg assets/logo-dark.svg .agents/skills/s2-grits-download/SKILL.md
+include assets/hong-kong-s2.png assets/hong-kong-s2.zh-CN.png
+include assets/hong-kong-s2-mobile.png assets/hong-kong-s2-mobile.zh-CN.png
+include assets/shenzhen-bay-s2.png assets/shenzhen-bay-s2.zh-CN.png
+include assets/shenzhen-bay-s2-mobile.png assets/shenzhen-bay-s2-mobile.zh-CN.png
 include LICENSE LICENSE-COMMERCIAL.md
 include docs/*.md
 include config/ecuador_17mpu_native_2024.yaml config/ecuador_17mpu_native_test.yaml

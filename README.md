@@ -26,7 +26,7 @@
 
 ---
 
-🛰️ **[S2-GRiTS](https://github.com/ottoKae/S2-GRiTS)** is part of [GRiTS Data Cubes](https://github.com/ottoKae#-grits-data-cubes). Get Sentinel-2 Collection 1 surface reflectance from [Element 84 Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a) without signing in.
+🛰️ **[S2-GRiTS](https://github.com/ottoKae/S2-GRiTS)** is part of [GRiTS Data Cubes](https://github.com/ottoKae/GRiTS-Resolver). Get Sentinel-2 Collection 1 surface reflectance from [Element 84 Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a) without signing in.
 
 🌍 Filter by MGRS tile, date and scene cloud cover. Resume interrupted downloads and reuse cached files.<br>
 📦 Store native 10, 20 and 60 m data in Zarr v3. Index grids and sources in Parquet.<br>

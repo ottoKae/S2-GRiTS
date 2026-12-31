@@ -12,7 +12,7 @@
 <p align="center">
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12"></a>
   <a href="#快速开始"><img src="https://img.shields.io/badge/CLI-s2grits-FE7402" alt="s2grits CLI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20NC-27864B" alt="PolyForm Noncommercial 1.0.0 非商业许可证"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GRiTS%20NC%201.0-226476" alt="GRiTS 非商业软件许可 1.0"></a>
 </p>
 <p align="center">
   <a href="#原生网格与数据存储"><img src="https://img.shields.io/badge/Sentinel--2-L2A-042566" alt="Sentinel-2 L2A"></a>
@@ -289,4 +289,6 @@ dataset/
 
 Copyright 2026 ottoKae。
 
-S2-GRiTS 采用 [PolyForm Noncommercial License 1.0.0](LICENSE)。超出该许可证授权范围的商业使用需另行取得授权，见 [商业授权说明](LICENSE-COMMERCIAL.md)。这些条款针对软件的使用和分发。上游卫星数据与第三方依赖仍遵循各自条款。代码不按授权类别限制功能。
+**[GRiTS 非商业软件许可 1.0](LICENSE)**　自有代码从本版（`0.2.1`）起免费用于非商业科研、教学和个人项目。**禁止商用及有偿交付**，包括高校承接的有偿委托项目、企业内部商业运营和收费 API。旧版及第三方材料保留原有条款。 [适用示例](LICENSE-COMMERCIAL.md)
+
+上游卫星数据与第三方依赖遵循各自条款。

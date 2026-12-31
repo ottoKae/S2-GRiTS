@@ -12,7 +12,7 @@
 <p align="center">
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/CLI-s2grits-FE7402" alt="s2grits CLI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20NC-27864B" alt="PolyForm Noncommercial 1.0.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GRiTS%20NC%201.0-226476" alt="GRiTS Noncommercial Software License 1.0"></a>
 </p>
 <p align="center">
   <a href="#native-grids-and-storage"><img src="https://img.shields.io/badge/Sentinel--2-L2A-042566" alt="Sentinel-2 L2A"></a>
@@ -289,7 +289,6 @@ For a new cube, include `scl` in [the band list](config/tessera10_scl_native.exa
 
 Copyright 2026 ottoKae.
 
-S2-GRiTS is available under the [PolyForm Noncommercial License 1.0.0](LICENSE).
-Commercial use outside that license's permissions requires a separate agreement.
-See [commercial licensing](LICENSE-COMMERCIAL.md). These terms govern software
-use and distribution. Satellite data and third-party dependencies have separate terms. There are no license-based restrictions in the code.
+**[GRiTS Noncommercial Software License 1.0](LICENSE)**　Starting with `0.2.1`, project-owned code is free for noncommercial research, teaching and personal projects. **Commercial use and paid delivery are prohibited**, including paid client work by universities, internal business use and paid APIs. Earlier versions and third-party materials retain their original terms. [Examples](LICENSE-COMMERCIAL.md)
+
+Satellite data and dependencies have separate terms.

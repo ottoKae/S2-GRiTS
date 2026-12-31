@@ -19,6 +19,7 @@ import requests
 import zarr
 from rasterio.windows import Window
 
+from .__version__ import __version__
 from .bands import BAND_LABELS, resolution_metres, selected_native_groups, variable_name
 from .locking import InterProcessLock
 from .compression import compression_settings, make_compressor
@@ -845,7 +846,7 @@ def _append_item_to_native_zarr_unlocked(
     if not replacing:
         root.attrs.update(
             {
-                "s2grits_version": "0.2.0-native",
+                "s2grits_version": __version__,
                 "collection": item.collection,
                 "tile_id": item.tile_id,
                 "resolution_mode": "native_groups",

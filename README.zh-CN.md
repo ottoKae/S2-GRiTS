@@ -26,7 +26,7 @@
 
 ---
 
-🛰️ **[S2-GRiTS](https://github.com/ottoKae/S2-GRiTS)** 是 [GRiTS Data Cubes](https://github.com/ottoKae/GRiTS-Resolver/blob/main/README.zh-CN.md) 系列的多光谱工具。从 [Element 84 Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a) 获取 Sentinel-2 Collection 1 地表反射率，无需登录。
+🛰️ **[S2-GRiTS](https://github.com/ottoKae/S2-GRiTS)** 是 [GRiTS Data Cubes](https://github.com/ottoKae/GRiTS_Data_Cubes_Agent/blob/main/README.zh-CN.md) 系列的多光谱工具。从 [Element 84 Earth Search](https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a) 获取 Sentinel-2 Collection 1 地表反射率，无需登录。
 
 🌍 按 MGRS 瓦片、日期和整景云量筛选影像，支持断点续传和缓存复用。<br>
 📦 将 10、20、60 m 原始数值分组写入 Zarr v3，用 Parquet 索引每景的网格与来源。<br>
